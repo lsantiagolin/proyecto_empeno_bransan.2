@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja - Empeños Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #f8fafc; }
+        aside { transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sidebar-text { transition: opacity 0.3s; white-space: nowrap; }
+        .collapsed .sidebar-text { opacity: 0; pointer-events: none; display: none; }
+        .collapsed { width: 5rem; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800">
+
+    <aside id="sidebar" class="w-72 bg-[#0f172a] text-slate-300 flex flex-col shadow-2xl z-50 relative transition-all duration-300">
+        <div class="h-20 flex items-center justify-between px-6 border-b border-slate-800/50">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <div class="w-8 h-8 rounded-lg bg-indigo-500 flex-shrink-0 flex items-center justify-center text-white font-bold">SB</div>
+                <span class="sidebar-text font-bold text-white text-lg">SanBran<span class="text-indigo-400">Pro</span></span>
+            </div>
+            <button id="toggle-sidebar-btn" class="text-slate-500 hover:text-white transition absolute right-4 top-7">
+                <svg id="toggle-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
+            </button>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-6 px-3 space-y-2">
+            <a href="index.html" class="flex items-center p-3 rounded-xl hover:bg-slate-800/50 hover:text-white transition-colors">
+                <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Dashboard</span>
+            </a>
+            <a href="registro.html" class="flex items-center p-3 rounded-xl hover:bg-slate-800/50 hover:text-white transition-colors">
+                <svg class="w-6 h-6 flex-shrink-0 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Nuevo Registro</span>
+            </a>
+            <a href="inventario.html" class="flex items-center p-3 rounded-xl hover:bg-slate-800/50 hover:text-white transition-colors">
+                <svg class="w-6 h-6 flex-shrink-0 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Inventario</span>
+            </a>
+            <a href="clientes.html" class="flex items-center p-3 rounded-xl hover:bg-slate-800/50 hover:text-white transition-colors">
+                <svg class="w-6 h-6 flex-shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Clientes</span>
+            </a>
+
+            <a href="transacciones.html" class="flex items-center p-3 rounded-xl text-white bg-indigo-600 shadow-lg shadow-indigo-500/20 transition-all">
+                <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Caja / Pagos</span>
+            </a>
+        </nav>
+        
+        <div class="p-4 border-t border-slate-800 bg-[#0B1120]">
+            <button id="logout-btn" class="w-full flex items-center justify-center p-2 rounded-lg text-rose-400 hover:bg-rose-900/20 text-sm font-medium">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                <span class="sidebar-text ml-2">Salir</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 relative">
+        <header class="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-8 shadow-sm">
+            <h2 class="text-xl font-bold text-gray-800">Caja y Transacciones</h2>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8">
+            <div class="grid grid-cols-2 gap-6 mb-8">
+                <button class="bg-green-500 text-white p-6 rounded-2xl shadow-lg hover:bg-green-600 transition text-lg font-bold">
+                    Recibir Pago (Desempeño)
+                </button>
+                <button class="bg-orange-500 text-white p-6 rounded-2xl shadow-lg hover:bg-orange-600 transition text-lg font-bold">
+                    Refrendo (Intereses)
+                </button>
+            </div>
+        </div>
+    </main>
+
+<script src="app.js"></script>
+</body>
+</html>

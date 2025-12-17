@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Empeños Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #f8fafc; }
+        
+        /* Transiciones suaves para el colapso del menú */
+        aside { transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sidebar-text { transition: opacity 0.3s, transform 0.3s; white-space: nowrap; }
+        .collapsed .sidebar-text { opacity: 0; pointer-events: none; display: none; }
+        .collapsed .group-label { display: none; }
+        .collapsed { width: 5rem; } /* 80px */
+        
+        /* Efectos Visuales */
+        .glass-panel {
+            background: white;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(241, 245, 249, 1);
+        }
+        .nav-item.active {
+            background: linear-gradient(90deg, #6366f1 0%, #a855f7 100%);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800">
+
+    <aside id="sidebar" class="w-72 bg-[#0f172a] text-slate-300 flex flex-col shadow-2xl z-50 relative group">
+        
+        <div class="h-20 flex items-center justify-between px-6 border-b border-slate-800/50">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <div class="w-8 h-8 rounded-lg bg-indigo-500 flex-shrink-0 flex items-center justify-center text-white font-bold shadow-lg shadow-indigo-500/30">
+                    SB
+                </div>
+                <span class="sidebar-text font-bold text-white tracking-tight text-lg">SanBran<span class="text-indigo-400">Pro</span></span>
+            </div>
+            <button id="toggle-sidebar-btn" class="text-slate-500 hover:text-white transition p-1 rounded-md hover:bg-slate-800 absolute right-4 top-7">
+                <svg id="toggle-icon" class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
+            </button>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-6 px-3 space-y-2">
+            
+            <a href="index.html" class="flex items-center p-3 rounded-xl text-white bg-indigo-600 shadow-lg shadow-indigo-500/20 transition-all hover:scale-[1.02]">
+                <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Dashboard</span>
+            </a>
+
+            <div class="my-4 border-t border-slate-800"></div>
+            <p class="group-label px-3 text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 mt-4">Gestión</p>
+
+            <a href="registro.html" class="flex items-center p-3 rounded-xl hover:bg-slate-800/50 hover:text-white transition-colors">
+                <svg class="w-6 h-6 flex-shrink-0 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Nuevo Registro</span>
+            </a>
+
+            <a href="inventario.html" class="flex items-center p-3 rounded-xl hover:bg-slate-800/50 hover:text-white transition-colors">
+                <svg class="w-6 h-6 flex-shrink-0 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Inventario</span>
+            </a>
+
+            <a href="clientes.html" class="flex items-center p-3 rounded-xl hover:bg-slate-800/50 hover:text-white transition-colors">
+                <svg class="w-6 h-6 flex-shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Clientes</span>
+            </a>
+
+             <a href="transacciones.html" class="flex items-center p-3 rounded-xl hover:bg-slate-800/50 hover:text-white transition-colors">
+                <svg class="w-6 h-6 flex-shrink-0 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="sidebar-text ml-3 font-medium">Caja / Pagos</span>
+            </a>
+
+        </nav>
+
+        <div class="p-4 border-t border-slate-800 bg-[#0B1120]">
+            <button id="logout-btn" class="w-full flex items-center justify-center p-2 rounded-lg text-rose-400 hover:bg-rose-900/20 transition-colors group relative">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                <span class="sidebar-text ml-2 font-medium text-sm">Salir</span>
+                <div class="absolute left-14 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 hidden collapsed:block pointer-events-none">Salir</div>
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 relative transition-all duration-300">
+        
+        <header class="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-8 shadow-sm z-10">
+            <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <span class="text-indigo-500">Hola,</span> <span class="user-name-display">Usuario</span> 👋
+            </h2>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs text-gray-400">Fecha del Sistema</p>
+                    <p class="text-sm font-bold text-gray-700" id="current-date">--/--/----</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-x-hidden overflow-y-auto p-6 lg:p-10">
+            
+            <div class="mb-10">
+                <h3 class="text-lg font-bold text-gray-800 mb-5">¿Qué quieres hacer hoy?</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <a href="registro.html" class="group relative overflow-hidden bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-xl shadow-indigo-500/30 hover:-translate-y-1 transition-all duration-300">
+                        <div class="absolute right-0 top-0 opacity-10 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform">
+                            <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"></path></svg>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </div>
+                            <h4 class="text-2xl font-bold">Nuevo Préstamo</h4>
+                            <p class="text-indigo-100 text-sm mt-1 font-medium">Registrar entrada de artículo</p>
+                        </div>
+                    </a>
+
+                    <a href="clientes.html" class="group bg-white border border-gray-100 hover:border-indigo-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20v-2a3 3 0 015.356-1.857M7 20h4"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">Cartera de Clientes</h4>
+                        <p class="text-gray-400 text-sm mt-1">Ver historial y datos</p>
+                    </a>
+
+                    <a href="inventario.html" class="group bg-white border border-gray-100 hover:border-indigo-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">Inventario Activo</h4>
+                        <p class="text-gray-400 text-sm mt-1">Artículos en bóveda</p>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="h-px bg-gray-200 w-full mb-10"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase">Capital Prestado</p>
+                        <p class="text-2xl font-black text-slate-800 mt-1">$12,450</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-green-50 text-green-500 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase">Artículos Vencidos</p>
+                        <p class="text-2xl font-black text-rose-500 mt-1">3</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center">
+                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+                
+                </div>
+
+        </div>
+    </main>
+
+<script src="app.js"></script>
+</body>
+</html>
